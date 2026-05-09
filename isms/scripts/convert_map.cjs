@@ -1,4 +1,3 @@
-/* eslint-env node */
 const fs = require('fs');
 
 const file = 'src/components/shared/MalaysiaMap.tsx';
