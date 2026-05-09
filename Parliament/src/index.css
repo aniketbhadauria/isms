@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --font-text: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-num: "Roboto", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #eceff4;
+  color: #0f172a;
+  font-family: var(--font-text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.bento-main {
+  display: grid;
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr) minmax(280px, 320px);
+  gap: 18px;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.bento-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.bento-row {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 1100px) {
+  .bento-main {
+    grid-template-columns: 1fr;
+  }
+  .bento-row {
+    flex-direction: column;
+  }
+}
+
+.bento-kpi-row {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  .bento-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
