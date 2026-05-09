@@ -4,6 +4,7 @@ import { studentAssignments } from "@/data/mockData";
 import { EventManager, type CalEvent } from "@/components/ui/event-manager";
 import { FolderCard, NoteCard } from "@/components/assignments/FolderCard";
 import { AssignmentTable } from "@/components/assignments/AssignmentTable";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 /* Status → calendar colour */
 const STATUS_COLOR: Record<string, string> = {
@@ -89,10 +90,10 @@ export default function StudentAssignments() {
             
             <div className="space-y-3">
               <FolderCard title="Work" count="1 active" color="orange" insight="Final draft due in 2 days. Ready to submit?" />
-              <div className="bg-white rounded-xl p-3 shadow-sm">
-                <h3 className="text-[#1A1A1A] font-bold text-xl mb-1">Untitled</h3>
-                <p className="text-[#999] font-bold text-[10px] uppercase tracking-wider">TODAY</p>
-              </div>
+              <GlowCard customSize glowColor="blue" className="p-3">
+                <h3 className="text-white font-bold text-xl mb-1">Untitled</h3>
+                <p className="text-white/40 font-bold text-[10px] uppercase tracking-wider">TODAY</p>
+              </GlowCard>
             </div>
 
             <NoteCard 

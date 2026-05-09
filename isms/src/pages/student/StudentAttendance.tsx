@@ -6,6 +6,7 @@ import { Calendar, CheckCircle2, XCircle, Clock, TrendingUp } from "lucide-react
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
 } from "recharts";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function StudentAttendance() {
   const totalPresent = attendanceData.reduce((s, m) => s + m.present, 0);
@@ -54,9 +55,13 @@ export default function StudentAttendance() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ scale: 1.03 }}
-              className="glass-kpi-card p-4 text-center"
-              style={{ borderColor: s.border }}
+              className="h-full"
             >
+              <GlowCard 
+                customSize 
+                glowColor={s.label.includes('Rate') ? 'green' : s.label.includes('Late') ? 'orange' : 'red'} 
+                className="p-4 text-center h-full"
+              >
               <div
                 className="flex h-8 w-8 items-center justify-center rounded-xl mx-auto mb-2"
                 style={{ background: s.bg, border: `1px solid ${s.border}` }}
@@ -65,6 +70,7 @@ export default function StudentAttendance() {
               </div>
               <p className="text-2xl font-bold text-white">{s.value}</p>
               <p className="text-[11px] text-white/40 mt-0.5">{s.label}</p>
+              </GlowCard>
             </motion.div>
           );
         })}
@@ -75,8 +81,8 @@ export default function StudentAttendance() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="glass-card p-5"
       >
+        <GlowCard customSize glowColor="blue" className="p-5">
         <div className="flex items-center gap-2 mb-4">
           <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[rgba(90,200,250,0.15)] border border-[rgba(90,200,250,0.25)]">
             <TrendingUp className="h-3.5 w-3.5 text-[#5AC8FA]" />
@@ -126,6 +132,7 @@ export default function StudentAttendance() {
             <span className="h-2 w-5 rounded-full bg-[#FF6961] inline-block" />Absent
           </span>
         </div>
+        </GlowCard>
       </motion.div>
 
       {/* Calendar heatmap */}
@@ -133,8 +140,8 @@ export default function StudentAttendance() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="glass-card p-5"
       >
+        <GlowCard customSize glowColor="purple" className="p-5">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[rgba(191,90,242,0.15)] border border-[rgba(191,90,242,0.25)]">
@@ -167,6 +174,7 @@ export default function StudentAttendance() {
             </motion.div>
           ))}
         </div>
+        </GlowCard>
       </motion.div>
     </motion.div>
   );

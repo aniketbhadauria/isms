@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { studentDashboard, spmReadiness, studentAssignments } from "@/data/mockData";
 import {
-  Sparkles, ChevronRight, ChevronDown, ChevronUp, Flame, Target, BookOpen,
+  Sparkles, ChevronDown, ChevronUp, Flame, Target, BookOpen,
   CheckCircle2, Circle, Zap, Clock, Trophy,
-  TrendingUp, TrendingDown, AlertCircle, Brain,
-  Star, Calendar, Play, RotateCcw, Coffee,
+  TrendingUp, AlertCircle, Brain,
+  Star, Calendar, Play, Coffee,
 } from "lucide-react";
 import { Leaderboard } from "@/components/dashboard/Leaderboard";
 import { cn } from "@/lib/utils";
@@ -43,29 +43,25 @@ const MISSIONS = [
   { id: 3, subject: "Mathematics", action: "Solve 5 quadratic questions", duration: "15 min", xp: 30, type: "practice", done: true,  quadrant: "do" },
 ];
 
-/* ── Cell wrapper: deep navy glass card ── */
+import { GlowCard } from "@/components/ui/spotlight-card";
+
+/* ── Cell wrapper: glow card matching SPM Readiness ── */
 function Cell({ children, className, style, glow }: {
   children: React.ReactNode; className?: string; style?: React.CSSProperties; glow?: string;
 }) {
+  let glowColor: 'blue' | 'purple' | 'green' | 'red' | 'orange' = 'blue';
+  if (glow === '#BF5AF2') glowColor = 'purple';
+  else if (glow === '#FF9F0A' || glow === '#FFD60A') glowColor = 'orange';
+  else if (glow === '#5AC8FA' || glow === '#0A84FF') glowColor = 'blue';
+  else if (glow === '#30D158') glowColor = 'green';
+  else if (glow === '#FF6961') glowColor = 'red';
+
   return (
-    <motion.div
-      variants={pop}
-      className={cn("relative overflow-hidden rounded-2xl p-3", className)}
-      style={{
-        background: "linear-gradient(160deg, rgba(8,15,35,0.92) 0%, rgba(4,8,20,0.96) 100%)",
-        backdropFilter: "blur(32px)",
-        border: "1px solid rgba(255,255,255,0.08)",
-        boxShadow: "0 8px 40px rgba(0,0,0,0.45), inset 0 0.5px 0 rgba(255,255,255,0.07)",
-        ...style,
-      }}
-    >
-      {/* Bottom glow orb */}
-      {glow && (
-        <div className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 h-24 w-48 rounded-full blur-3xl opacity-30"
-          style={{ background: glow }} />
-      )}
-      {children}
-    </motion.div>
+    <GlowCard customSize glowColor={glowColor} className={cn("p-3", className)} style={style}>
+      <motion.div variants={pop} className="h-full flex flex-col relative z-10">
+        {children}
+      </motion.div>
+    </GlowCard>
   );
 }
 
@@ -500,9 +496,7 @@ export default function StudentDashboard() {
         </Cell>
 
         {/* ── I: SPM READINESS ── */}
-        <Cell className="col-span-12 md:col-span-4" glow="#BF5AF2"
-          style={{ background:"linear-gradient(160deg,rgba(8,15,35,0.95) 0%,rgba(4,8,20,0.98) 100%)", border:"1px solid rgba(191,90,242,0.20)" }}
-        >
+        <Cell className="col-span-12 md:col-span-4" glow="#BF5AF2">
           <div className="flex items-center justify-between">
             <Label color="#BF5AF2" icon={Star}>SPM Readiness</Label>
             <button onClick={() => toggleExpand('readiness')} className="p-1 hover:bg-white/10 rounded-full transition-colors text-white/40 hover:text-white">

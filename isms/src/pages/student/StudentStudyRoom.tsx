@@ -6,6 +6,7 @@ import {
   Image as ImageIcon, FileText, X as XIcon, Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 /* ── mock participants ── */
 const PARTICIPANTS = [
@@ -240,8 +241,7 @@ export default function StudentStudyRoom() {
         {tab === "messages" && (
           <>
             {/* Quick poll / stats card */}
-            <div className="mx-2 mt-2 rounded-xl p-2 flex-shrink-0"
-              style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.09)" }}>
+            <GlowCard customSize glowColor="purple" className="mx-2 mt-2 p-2 flex-shrink-0">
               <p className="text-[10px] font-semibold text-white/50 uppercase tracking-widest mb-2">Session Poll</p>
               <p className="text-[11px] text-white/70 mb-2">How confident are you about Bab 3?</p>
               {[
@@ -264,7 +264,7 @@ export default function StudentStudyRoom() {
                   Most are 'Somewhat Confident'. Focus on the <span className="text-[#BF5AF2] font-semibold">1957 Draft</span> process to clear the confusion.
                 </p>
               </div>
-            </div>
+            </GlowCard>
 
             {/* Messages */}
             <div className="flex-1 overflow-y-auto px-2 py-2 space-y-2" style={{ scrollbarWidth: "none" }}>
@@ -442,7 +442,6 @@ export default function StudentStudyRoom() {
                     className="h-8 w-8 rounded-full flex items-center justify-center text-[10px] font-black text-white ring-2 flex-shrink-0"
                     style={{
                       background: `linear-gradient(135deg,${p.color}cc,${p.color}55)`,
-                      ringColor: "rgba(6,10,24,1)",
                       boxShadow: "0 0 0 2px rgba(6,10,24,1)",
                     }}
                     title={p.name}
